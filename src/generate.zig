@@ -799,7 +799,7 @@ pub fn writeTableRows(
         .{ prefix, num_stages, TypePrefix, TypePrefix },
     );
 
-    if (@typeInfo(Row).@"struct".layout == .@"packed") {
+    if (@typeInfo(Row).@"struct".layout == .@"bitpack") {
         const IntEquivalent = @Int(.unsigned, @bitSizeOf(Row));
 
         try writer.print("&@as([{d}]{s}_Row, @bitCast([_]{s}{{\n", .{ rows.len, TypePrefix, @typeName(IntEquivalent) });

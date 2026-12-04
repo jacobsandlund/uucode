@@ -235,7 +235,7 @@ pub const tables: []const config.Table = &.{
         },
     },
     .{
-        // Packed shift fields in a table are represented as packed structs
+        // Packed shift fields in a table are represented as bitpack structs
         // with non-byte-sized ints, which `MultiSlice.memset` must handle
         // when the `CaseFolding` component fills in its default row.
         // See https://github.com/jacobsandlund/uucode/issues/55

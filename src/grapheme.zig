@@ -197,7 +197,7 @@ test "utf8Iterator nextGrapheme/peekGrapheme" {
 // So "after a linker" is tracked alongside `base` rather than as a state of
 // its own.
 //
-// Field order matters: packed struct fields are laid out from the low bits
+// Field order matters: bitpack struct fields are laid out from the low bits
 // up, so a `@bitCast` to `u3` gives `base * 2 + after_linker`. With
 // `regional_indicator` last in `Base`, the one combination that can never
 // occur (`regional_indicator` with `after_linker`, since the flag is only set
@@ -205,7 +205,7 @@ test "utf8Iterator nextGrapheme/peekGrapheme" {
 // `regional_indicator` when gb2 is a regional indicator) is the highest value,
 // so the precomputed tables can leave it out. `buildGraphemeBreakTable`
 // asserts this at comptime.
-pub const BreakState = packed struct(u3) {
+pub const BreakState = bitpack struct(u3) {
     after_linker: bool = false,
     base: Base = .default,
 
@@ -558,7 +558,7 @@ test "GraphemeBreakTest.txt - computeGraphemeBreak" {
 }
 
 pub fn GraphemeBreakTable(comptime GB: type) type {
-    const Result = packed struct {
+    const Result = bitpack struct {
         result: bool,
         state: BreakState,
     };

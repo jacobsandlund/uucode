@@ -88,7 +88,7 @@ pub fn Row(
     }
 
     return @Struct(
-        if (table_packing == .@"packed") .@"packed" else .auto,
+        if (table_packing == .@"packed") .@"bitpack" else .auto,
         null,
         &field_names,
         &field_types,
@@ -648,7 +648,7 @@ pub fn SliceMap(comptime T: type, comptime V: type) type {
 }
 
 pub fn PackedOptional(comptime T: type, comptime DataInt: type) type {
-    return packed struct {
+    return bitpack struct {
         data: DataInt,
 
         const Self = @This();
@@ -740,7 +740,7 @@ pub fn Shift(
     // Only valid if `is_optional`
     const null_data = std.math.maxInt(Int);
 
-    return if (is_packed) packed struct {
+    return if (is_packed) bitpack struct {
         data: Int,
 
         const Self = @This();
@@ -879,14 +879,14 @@ pub fn Union(comptime T: type, comptime _ShiftInt: type, comptime is_packed: boo
     }
 
     const InnerUnion = @Union(
-        if (is_packed) .@"packed" else .auto,
+        if (is_packed) .@"bitpack" else .auto,
         if (is_packed) null else Tag,
         &field_names,
         &field_types,
         &field_attrs,
     );
 
-    return if (is_packed) packed struct {
+    return if (is_packed) bitpack struct {
         tag: Int,
         @"union": InnerUnion,
 

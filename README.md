@@ -301,7 +301,7 @@ pub const tables: []const config.Table = &.{
         .stages = .three,
 
         // The default `.auto` value decide whether the final data stage struct
-        // should be a `packed struct` (.@"packed") or a regular Zig `struct`.
+        // should be a `bitpack struct` (.@"packed") or a regular Zig `struct`.
         .packing = .unpacked,
 
         .fields = &.{

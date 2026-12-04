@@ -300,11 +300,11 @@ test "memset small signed int field" {
     try std.testing.expectEqual(@as(i14, std.math.maxInt(i14)), ms.items(.a)[0]);
 }
 
-test "memset packed struct field" {
+test "memset bitpack struct field" {
     // Mirrors `storage.Shift` with `is_packed`, which is what packed shift
     // fields such as `case_folding_simple_only` become in a packed table.
     // See https://github.com/jacobsandlund/uucode/issues/55
-    const Shift = packed struct { data: i14 };
+    const Shift = bitpack struct { data: i14 };
     const Row = struct {
         a: Shift,
         b: u8,

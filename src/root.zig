@@ -65,7 +65,7 @@ test "getAll" {
 
     const d_checks = getAll("checks", 65);
     // auto should become packed for these checks
-    try testing.expectEqual(.@"packed", @typeInfo(TypeOfAll("checks")).@"struct".layout);
+    try testing.expectEqual(.@"bitpack", @typeInfo(TypeOfAll("checks")).@"struct".layout);
     try testing.expect(d_checks.simple_uppercase_mapping.unshift(65) == 65);
     try testing.expect(d_checks.is_alphabetic);
     try testing.expect(d_checks.is_uppercase);
